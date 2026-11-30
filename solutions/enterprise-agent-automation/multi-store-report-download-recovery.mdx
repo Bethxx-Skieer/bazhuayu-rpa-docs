@@ -1,0 +1,146 @@
+---
+title: "多店铺报表怎么自动下载，失败店铺怎么补齐报表"
+description: "拼多多多店铺报表定时下载、异常隔离与失败店铺定向补跑教程。"
+---
+
+本教程以拼多多2家测试店铺（一五一十、店铺2）为例，演示如何用八爪鱼RPA实现多店铺报表每天定时自动下载，并重点解决运行中常见的三类问题：弹窗挡按钮、登录失效、以及空表核对。跑完后通过飞书推送失败清单，人工处理完直接重跑即可定向补齐，已下载的店铺会自动跳过。
+
+## 前置条件与环境配置
+
+| 配置项 | 具体说明 |
+| --- | --- |
+| 电商平台 | 拼多多（国内电商平台） |
+| 实际后台名称 | 拼多多商家后台 → 数据中心 → 交易数据 |
+| 目标报表名称 | 店铺名称＋交易概况核心指标报表＋当前日期.xlsx |
+| 运行环境 | Windows 10、谷歌浏览器、八爪鱼 RPA 客户端 |
+| 取数日期 | 固定拉取「昨日」数据 |
+
+## 多店铺自动下载的实现逻辑与配置
+
+整套流程依靠「公用 Excel 模板按日复制 + 状态过滤 +异常隔离 + 飞书汇总推送」串联，全局执行链路如下：
+
+> 检查或复制当天状态表 → 循环店铺（已完成直接跳过）→ 单店下载（含登录校验与弹窗处理）→ 回写成功或失败状态 → 循环外飞书推送汇总
+
+### 四个核心设计逻辑
+
+- 防覆盖复制（按日归档）：本地维护一张公用模板（含店铺名称、统计日期、下载状态、异常原因 4 列）。流程启动时先判断当天日期文件夹（如 D:\拼多多交易数据\2026-11-23\）下是否已存在状态表——不存在则新建文件夹并复制模板（每天首次定时跑走这里）；已存在则跳过复制，直接读取原表继续跑（中途失败重跑走这里，防止覆盖已标好的状态）。
+- 已下载自动过滤（防重核心）：循环读取当天状态表时，第一行先判断当前店铺是否为已完成状态，成立则直接跳过当前店铺。
+- 单店异常隔离（防崩盘）：将单店的打开网页、登录校验、取数保存全部包在 Try-Catch 里。任意一家店报错，只记录失败状态与原因，不中断整批任务，继续跑下一家。
+- 循环外汇总推送：飞书机器人推送放在循环外部，等所有店铺跑完后统一发 1 条汇总消息。
+
+### 报表入口、定时与保存配置
+
+- 报表入口：进入拼多多商家后台 数据中心 -> 交易数据，切换顶部时间为昨日，提取「交易概况」下的10项核心指标。10 项指标分别为：成交金额、成交订单数、成交买家数、成交转化率、客单价、成交老买家占比、店铺关注用户数、退款金额、退款单数、平均访客价值；每项同时记录当日数值及较前 1 日的对比数据。
+
+![拼多多后台交易概况指标区](/solutions/images/enterprise-agent-automation/reports/FDBWbjzp9ohXIpxc1ZMcicTHnWb.png)
+
+- 定时配置：在八爪鱼RPA中设置每天 08:00 自动触发
+
+![八爪鱼RPA定时触发配置](/solutions/images/enterprise-agent-automation/reports/T6KbbICTmoxNIaxKBTsc0ewDnvg.png)
+
+- 保存路径与命名：统一保存至 D:\拼多多交易数据\\{统计日期}\，文件按 {店铺名}-交易数据-{日期时间}.xlsx 命名（例如：一五一十-交易数据-2026-11-24.xlsx）
+
+![报表文件保存目录](/solutions/images/enterprise-agent-automation/reports/U4fFbhayIougfhx5yWbccCG6nbK.png)
+
+### 一次正常下载结果验收
+
+以 一五一十 为例，正常跑通后在当天目录下生成 一五一十-交易数据-2026-11-24.xlsx，状态表回写已完成，表内 10 项指标与后台页面完全一致
+
+[下载示例报表](/solutions/images/enterprise-agent-automation/reports/sample-report.xlsx)
+
+![一五一十下载成功状态表](/solutions/images/enterprise-agent-automation/reports/NjASbc1wmompcHxTFMdcvcainef.png)
+
+## 现场三大卡点处理
+
+### 卡点 1：弹窗挡按钮（精准适配 + 通用兜底 + 重试）
+
+- 执行过程中：进入「交易数据」页面后，右侧自动弹出 「新消息」 悬浮窗，刚好挡住顶部的 昨日 和 刷新 按钮。
+
+![拼多多后台新消息弹窗](/solutions/images/enterprise-agent-automation/reports/Xj3pb6Oo5oPTIEx4ZJTcumvanwe.png)
+
+- 处理方案：
+
+  1. 精准适配：在点击「昨日」前，用 IF 元素可见 + 点击元素 检测并点击消息窗右上角的关闭按钮。
+
+  ![弹窗关闭判断流程配置](/solutions/images/enterprise-agent-automation/reports/VitGbXeEjoo0LGxVmEScF9Ransc.png)
+
+  2. 通用兜底：调用八爪鱼RPA内置的自动处理弹窗指令，自动识别并关闭大促期间随机弹出的活动或规则确认弹窗。
+
+  ![自动处理网页弹窗指令](/solutions/images/enterprise-agent-automation/reports/Qu4NbNmx0oZaMsxGX1acZCkPnTd.png)
+
+  3. 重试与跳过：在流程里面加重试机制，最多重试 2 次；仍被未知弹窗阻塞则截图留证，然后在状态表里面记为失败（原因：弹窗遮挡），跳过继续跑下一家。
+
+  ![弹窗重试与异常捕获流程配置](/solutions/images/enterprise-agent-automation/reports/UCBCbGkE6oEcelxImFFcmIjznNh.png)
+
+  ![弹窗遮挡失败状态记录](/solutions/images/enterprise-agent-automation/reports/Q863bj1TXof8scx5PdJcGdiMnff.png)
+
+### 卡点 2：登录失效（RPA 自动账密登录 + 风控验证兜底恢复）
+
+- 执行过程中：平时各店铺依靠谷歌浏览器独立配置中保存的 Cookie 直接进入后台；当Cookie 过期时，访问后台会自动跳转至登录页。
+- 处理方案：
+
+**自动账密登录**：进入后台后第一时间校验 URL 是否包含登录标记。命中则调用账号登录流程，读取配置表中该店铺的账号密码自动填入登录；登录成功后继续下载。
+
+![登录失效判断流程配置](/solutions/images/enterprise-agent-automation/reports/GRqFbnSozoVIVTxcoRzccNyinRe.png)
+
+**风控验证兜底**：若账密登录后弹出短信验证码或扫码风控，流程主动触发 raise，抛出明确提示（如“一五一十采集失败，失败原因：登录失效”）。外层 Try-Catch 捕获后，在状态表记为失败（原因：登录失效），跳过并继续跑下一家。
+
+**人工验证与恢复**：整批跑完后，飞书群会收到失败通知。对应运营或值班人员打开失败店铺，手动登录并完成短信等安全验证。进入后台首页后，回到八爪鱼 RPA 重新运行，即可自动跳过已完成店铺、定向补齐该店报表。
+
+![拼多多扫码登录页](/solutions/images/enterprise-agent-automation/reports/NwWIbRo2XoWDMLxa2SOcA9uQnsu.png)
+
+![两家店铺失败状态表](/solutions/images/enterprise-agent-automation/reports/Z5TkbWJoUoDmXsxaaCDcM8r2nLd.png)
+
+![登录失效飞书通知](/solutions/images/enterprise-agent-automation/reports/WhqlbvFhsoW2gDxjfR0co7J6n6b.png)
+
+### 卡点 3：空表（分清「正常零单」和「下载失败」）
+
+- 表现：跑完后发现某个店铺的报表里没有成交数据（全是 0），或者表格干脆是空的（只有表头/没生成文件）。这时候不能一刀切全当报错重跑，也不能直接不管。
+- 处理方案：先查报表文件，再核对后台订单数。
+
+**第一步：检查报表生成状态。** 检查本地是否生成 .xlsx 文件，且表内 10 项指标行是否完整。如果没生成文件、文件为 0 KB，或打开后只有表头没有数据行，直接判定为下载失败；状态表记为失败（原因：空表/下载异常），纳入后续补跑。
+
+**第二步：核对后台订单数。** 如果文件正常生成，只是成交金额和订单数都是 0，就核对拼多多「交易数据 → 昨日」页面显示的成交订单数：
+
+  - 后台明确显示 成交订单数 = 0：说明昨天确实没出单，属于正常零单。状态表记为 已完成，后续补跑自动跳过，不误报故障
+  - 后台显示 成交订单数 > 0（例如页面显示 11 单，但表里没抓到数）：说明页面没加载完或提取异常，属于下载失败。状态表记为 失败（原因：空表/数据漏采），推飞书告警并纳入补跑。
+
+  ![全零交易数据报表](/solutions/images/enterprise-agent-automation/reports/EjHUbTRnzofNP8xdoc3cGXMsnAb.png)
+
+  ![后台交易数据核对页面](/solutions/images/enterprise-agent-automation/reports/NK1TbGWJSoLPK8xg2Evcu6Slnnc.png)
+
+  ![数据漏采失败状态记录](/solutions/images/enterprise-agent-automation/reports/OakzbThXxo9m3Yx2q1QcAHrontg.png)
+
+## 飞书推送联动补跑与前后对照
+
+### 推送联动补跑步骤
+
+1. 多个店铺跑完自动推飞书：循环结束后，RPA 汇总当天状态表，通过飞书自定义机器人推送结果：
+
+失败情况飞书推送的截图
+
+![飞书失败汇总通知](/solutions/images/enterprise-agent-automation/reports/Dn20bcVA0oHPqQx6Cy4cx9D9n9b.png)
+
+失败情况状态表：
+
+![两家店铺失败状态表](/solutions/images/enterprise-agent-automation/reports/OCycbkRJLorcMKxSYp0cguEhnqO.png)
+
+失败情况存放下载文件的文件夹：
+
+![空的报表文件夹](/solutions/images/enterprise-agent-automation/reports/X2Y5bIQNAoQnq8xmg6TcqADtn6f.png)
+
+2. 完成验证后一键重跑：业务人员看到通知后，打开对应店铺处理失败原因，再在八爪鱼 RPA 中点击重新运行。
+
+![应用重新运行入口](/solutions/images/enterprise-agent-automation/reports/CqGibHh0Fo9WzpxivRwcx3dBnj4.png)
+
+3. 自动过滤与二次推送：流程检测到当天状态表已存在，直接读取并跳过所有已完成的店铺，仅重跑失败的店铺。补齐后更新状态为已完成，再次推送飞书确认通知，完成闭环。
+
+![补跑后的报表文件](/solutions/images/enterprise-agent-automation/reports/NjfGb5L0YoN0Gcx9yVRcooXlnJd.png)
+
+![飞书机器人推送两家店铺采集成功通知](/solutions/images/enterprise-agent-automation/reports/Uz8GbPHlyolOLhxP2CzcLbpHnHf.png)
+
+![这是一张飞书自定义机器人的推送消息截图，消息内容为展示当天成功运行且完成采集的店铺，分别是一、五、十、2这四个店铺，对应了文档中多个店铺跑完后自动推送飞书结果的环节，该推送是推送联动补跑步骤的第一步，用于告知业务人员相关店铺的采集结果，为后续的验证重跑步骤提供基础信息。](/solutions/images/enterprise-agent-automation/reports/XGu4b19Cxo1cq4x26roc1mz5nIf.png)
+
+---
+
+原文：[查看原文](https://skieer.feishu.cn/docx/MSK6ddp2NoEH1kx1bLccPF6kndf)
