@@ -7880,6 +7880,10 @@
       "destination": "/features/app-management/triggers"
     },
     {
+      "source": "/commands/cowzyk",
+      "destination": "/features/enterprise/join-by-invite"
+    },
+    {
       "source": "/commands/IN3rELUC",
       "destination": "/features/app-management/mcp-tools"
     },
