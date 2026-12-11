@@ -1,0 +1,117 @@
+---
+title: "做 GEO Agent，怎么批量拿到豆包、Claude 等 AI 的真实回答？"
+---
+
+近期，我们结合自己产品的 GEO 实践，做了一个 GEO Agent：帮品牌设计问题、获取 AI 回答、分析自己和竞品的表现，再把发现整理成可执行的改进建议。
+
+![文章配图](https://resource.helplook.net/docker_production/lxastg/article/gZaOyXNN/6aed7daae8c96.gif)
+
+做这样的 GEO Agent，拿到 AI 的真实回答是关键一步。有了真实回答，后面的品牌分析、产品信息核查和内容改进才有依据。
+
+获取回答通常有两条路：走模型 API，或者去 AI 网页版里实际提问。两者运行的环境不同，回答也可能有差别，按研究需要选就行。
+
+下面结合我们的实践，讲讲两条路怎么用，以及怎么接进自己的 GEO Agent。
+
+### 通过模型 API 获取
+
+### 适合批量提问、多渠道比较和反复测试
+
+可以通过 API 接口向模型提交问题、收回回答。如果模型支持联网，调用时把联网打开，接口会一并返回来源信息。
+
+这种方式能批量执行，能够支持题量大、需要反复复测的研究，也是 GEO 服务商最常用的取数方式。
+
+八爪鱼 Data Hub 的 GEO App 走的也是这种方式，支持联网查询。已有多个 GEO App 可以直接用。问题批量提交，结果按字段返回。
+
+![文章配图](https://resource.helplook.net/docker_production/lxastg/article/gZaOyXNN/6aed7dad230cc.png)
+
+####
+
+#### 多个 GEO App：豆包、Claude 等都覆盖
+
+如果自己对接不同模型 API，得一家家处理鉴权和输入输出格式，每加一个渠道都要重新接入、调试，很耗时间。
+
+Data Hub 上已经有豆包、ChatGPT、Claude、Gemini、Google AI 等 GEO 相关 App，可以直接开始。
+
+![文章配图](https://resource.helplook.net/docker_production/lxastg/article/gZaOyXNN/6aed7daf1275f.png)
+
+####
+
+#### 结构化字段返回，支持品牌表现、推荐理由和来源分析
+
+Data App 返回问题原文、回答全文、来源标题、链接、域名和数量、采集时间、回答语言等结构化字段。
+
+完整回答可以用于分析品牌提及、推荐理由和产品介绍；来源信息可以用于研究网站与页面的覆盖，核查相关内容；采集时间则方便按批次比较变化。
+
+以一个具体问题为例，豆包返回的字段和能做的分析如下：
+
+![文章配图](https://resource.helplook.net/docker_production/lxastg/article/gZaOyXNN/6aed7db163128.png)
+
+####
+
+#### 多个渠道同时取数，支持整套题库批量执行
+
+问题多、要研究的 AI 平台多时，Agent 可以批量提交任务，让不同 App 在后台同时取数，省去逐题提问和逐个平台等待。
+
+例如，Agent 在约 16 秒内提交了 4 个 AI 模型的取数任务，每个平台 20 道问题，约 14 分 32 秒完成取数，费用合计 6.8元。加上此前单独完成的豆包测试，各 App 的执行情况如下。
+
+![文章配图](https://resource.helplook.net/docker_production/lxastg/article/gZaOyXNN/6aed7db8a96cf.png)
+
+这样一来，规模化研究就好展开了：覆盖更多业务场景、同题跨平台比较、持续复测。
+
+### 在 AI 网页版中实际提问
+
+### 观察得到的实际回答
+
+想研究客户在 AI 网页版里会拿到什么回答，就照着客户的做法，打开网页、输入问题，再保存回复和来源链接。
+
+![文章配图](https://resource.helplook.net/docker_production/lxastg/article/gZaOyXNN/6aed7dbae31d5.png)
+
+通过八爪鱼 RPA，可以把这些操作批量跑起来。
+
+#### 在豆包网页版中实际提问
+
+八爪鱼 RPA 可以读取问题、输入提问、等待回答完成，再提取回复与来源链接，保存后继续下一道。
+
+将题库交给豆包 RPA 流程，就能获取网页版回复，再由 Agent 分析。
+
+[ ](https://mp.weixin.qq.com/s/01Le53rklVOru-_OArb_sQ)
+
+[![视频封面](https://resource.helplook.net/docker_production/lxastg/article/gZaOyXNN/6aed7dbd1a261.jpg)
+
+](https://mp.weixin.qq.com/s/01Le53rklVOru-_OArb_sQ)
+
+网页版回答需要考虑账号额度。按目前的使用经验，豆包单个账号每天可提交约 60 道问题。实际数量随账号和平台规则变化。题量较多时可以分天执行，或者准备多个账号。
+
+#### 其他平台用八爪鱼“AI 写流程”
+
+其他平台可以按需要搭建流程，在八爪鱼 RPA 中，使用“AI 写流程”功能。描述任务，让 AI 生成和调试流程，由 RPA 稳定运行。
+
+例如：读取问题清单，逐条在 DeepSeek 网页版发起新对话提问；等待应答生成完成后，提取回答正文与来源链接，关联对应问题存储，支持替换题库，采集结果可导出 Excel。
+
+十几分钟左右，DeepSeek 网页版的回答获取流程和运行结果就到手了。
+
+[ ](https://mp.weixin.qq.com/s/01Le53rklVOru-_OArb_sQ)
+
+[![视频封面](https://resource.helplook.net/docker_production/lxastg/article/gZaOyXNN/6aed7dbf18afe.jpg)
+
+](https://mp.weixin.qq.com/s/01Le53rklVOru-_OArb_sQ)
+
+###
+
+### 通过 MCP 接入 Agent
+
+### 把取数、分析和复测连起来
+
+Data Hub 和 八爪鱼 RPA 都可以通过 MCP 接进自己的 GEO Agent。Agent 自己调用取数应用、获取结果并继续分析，不用每次手动下载和上传数据。
+
+接通后，GEO Agent 整套流程就能衔接起来：建立题库 → 获取回答与来源 → 分析品牌和竞品表现 → 输出带依据的发现 → 推进行动与复测。
+
+如何开始？
+
+想直接体验完整流程，可以从我们已经做好的八爪鱼 GEO Agent 开始。
+
+已经有自己的 Agent，可以连接 Data Hub 或八爪鱼 RPA，让它自动获取 AI 回答和来源。
+
+扫码添加八爪鱼 GEO 顾问，选择适合自己的方式，即刻体验。
+
+![文章配图](https://resource.helplook.net/docker_production/lxastg/article/gZaOyXNN/6aed7dc0efcca.png)

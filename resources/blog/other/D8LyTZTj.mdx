@@ -1,0 +1,109 @@
+---
+title: "AI 为什么推荐竞品？用这个 GEO Agent 看清品牌表现和改进方向"
+---
+
+当客户向豆包、ChatGPT 等 AI 询问“哪个产品好”“这个需求用什么工具”时，你的品牌会不会出现？AI 为什么推荐竞品？哪些产品信息没有讲清楚？
+
+结合近期自己产品的 GEO 实践，我们做了一个 GEO Agent，帮品牌看清品牌表现和改进方向。
+
+![报告](https://resource.helplook.net/docker_production/lxastg/article/D8LyTZTj/6aed5a8166f23.gif)
+
+下面从一个具体任务开始，看看它如何工作。
+
+### 从客户问题到行动建议
+
+### GEO Agent 帮你完成研究
+
+提供品牌资料和研究需求，GEO Agent 就能完成设计问题、获取数据、清洗分析，生成报告和行动清单的全流程工作。
+
+![GEOAgent完整工作流程](https://resource.helplook.net/docker_production/lxastg/article/D8LyTZTj/6aed6d917ad8c.png)
+
+####
+
+#### 设计值得分析的问题
+
+问题越贴近客户的实际任务，越容易看清 AI 为什么推荐某个品牌。Agent 围绕业务目标，参考已有题库、客服问题、线索记录等真实语料，设计贴近客户、值得分析的问题。
+
+这次以 Canva 可画为观察品牌，对比稿定设计、创客贴等竞品，看 AI 在哪些需求下会推荐它、哪些场景容易落选，以及哪些产品信息值得补。
+
+Agent 围绕入门与预算、社媒营销、商品图与批量编辑、团队协作与授权等场景，出了 20 道不点名品牌的问题，用来观察 AI 会自己推荐哪些工具。
+
+![任务和问题列表](https://resource.helplook.net/docker_production/lxastg/article/D8LyTZTj/6aed6dda1bf3c.png)
+
+#### 获取 AI 回答与来源
+
+题量大、需要频繁测试时，连接八爪鱼 Data Hub，通过模型 API 批量获取回答与来源；需要观察 AI 网页版中的实际回复时，可选择 RPA 采集通道。也支持导入已有数据，直接分析。
+
+本次用 Data Hub 取数，拿到豆包、ChatGPT、Claude、Gemini 四个平台的 79 条有效回答和 388 条来源记录。
+
+![取数耗时与费用](https://resource.helplook.net/docker_production/lxastg/article/D8LyTZTj/6aed6e1d4e5c4.png)
+
+同一组 20 道题也通过豆包 RPA 应用获取网页版回答。两批数据分别分析，各自保留完整回答、来源和处理记录。
+
+![八爪鱼 RPA 采集的回答、引用与相关问题已保存到数据表](https://resource.helplook.net/docker_production/lxastg/article/D8LyTZTj/6aed6e597f722.png)
+
+####
+
+#### 看清品牌与竞品表现
+
+先看品牌被提及、被推荐和最终选入的情况，再按平台、竞品和需求比较，就能看清表现和差距。
+
+Data Hub 多平台结果：在 79 条有效回答中，Canva 的提及率为 87.3%，明确推荐率为 83.5%，最终入选率为 69.6%；在三个监测品牌中的声量份额为 43.1%。
+
+![多平台指标](https://resource.helplook.net/docker_production/lxastg/article/D8LyTZTj/6aed6e2b5b30d.png)
+
+豆包网页版结果：在 20 条回答中，Canva 提及率为 75%，明确推荐率为 75%，最终入选率为 70%；在三个监测品牌中的声量份额为 41.7%。
+
+![豆包指标](https://resource.helplook.net/docker_production/lxastg/article/D8LyTZTj/6aed6e3a0c0be.png)
+
+####
+
+#### 找到具体问题与机会
+
+整体数字之外，具体回答能说明品牌在哪里缺席、产品有没有被讲清楚。Agent 将重要发现对应到原句和来源，方便核查。
+
+Data Hub 多平台数据结果发现：商品图批量处理这道题，四个平台均未提及 Canva；主管在线审图问题中，四个平台均未将其最终选入。豆包对免费素材能否商用的表述也不一致，成为进一步核查的具体对象。
+
+![多平台发现问题](https://resource.helplook.net/docker_production/lxastg/article/D8LyTZTj/6aed6e430e922.png)
+
+####
+
+#### 给出有依据的行动建议
+
+将发现对应到具体内容任务，团队才知道接下来改什么。Agent 据此提出建议，写清完成要求，并保留原题供后续复测。
+
+根据豆包网页版结果，报告提出 6 项行动任务。团队可以按建议完善内容，再通过网页版原题观察变化。
+
+![豆包行动](https://resource.helplook.net/docker_production/lxastg/article/D8LyTZTj/6aed6e44a9318.png)
+
+####
+
+#### 报告看重点，数据查依据，清单安排工作
+
+针对每个研究任务，GEO Agent 交付多份材料，团队可以按需使用。更换任务也能稳定执行。
+
+![交付文件](https://resource.helplook.net/docker_production/lxastg/article/D8LyTZTj/6aed6e4674a3e.png)
+
+可视化报告：呈现关键结论、可见度指标、竞品对比、场景分析、引用来源和带证据的行动建议，可下钻看回答证据。
+
+![报告](https://resource.helplook.net/docker_production/lxastg/article/D8LyTZTj/6aed5a8166f23.gif)
+
+详细分析数据表：保留题库、完整回答、提及／推荐／入选判断、支撑原句、来源链接和指标计算，方便核对和复用。
+
+![数据](https://resource.helplook.net/docker_production/lxastg/article/D8LyTZTj/6aed6e4c8cf03.gif)
+
+完整项目数据包：汇总报告、数据表、原始采集结果、运行记录、处理规则和检查结果，完整留痕，支持追溯和复测。
+
+###
+
+### 体验 GEO Agent
+
+### 直接使用，也可以继续升级
+
+这个 GEO Agent 覆盖品牌可见度分析的完整流程，同时提供研究方法、处理代码和报告模板，方便继续修改升级。
+
+品牌团队可以先用现成的方法和模板跑完一轮研究，再往上加问题、平台和复测次数。FDE 或服务团队也可以改题库、分析指标、处理代码和报告，接入已有的 Agent 流程，做成适合自己业务的方案。
+
+扫码添加八爪鱼 GEO 顾问，体验 GEO Agent，给你的品牌做一次 AI 可见度体检。
+
+![GEOAgent体验福利](https://resource.helplook.net/docker_production/lxastg/article/D8LyTZTj/6aed6e5730044.png)

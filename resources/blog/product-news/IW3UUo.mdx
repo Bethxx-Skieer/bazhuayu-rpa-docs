@@ -1,0 +1,120 @@
+---
+title: "我用八爪鱼RPA+Kimi+可灵做了款爆款治愈图文生成器，效果太好了（免费领用）"
+---
+
+作者 ：伟豪学长PLUS
+
+来源 ：伟豪学长AI
+
+是否曾在公众号上遇见那些温暖人心的文字？
+
+搭配着精致唯美的壁纸或令人心旷神怡的风景照，又是精神饱满的一天。
+
+![图片](https://resource.helplook.net/docker_production/lxastg/article/IW3UUo/66ac8cb29f0e4.webp)
+
+![图片](https://resource.helplook.net/docker_production/lxastg/article/IW3UUo/66ac8cb2c34bf.webp)
+
+这类文章的阅读往往很高，动不动十万+，今天分享怎么用 <strong>Kimi + 可灵AI + 八爪鱼RPA + Markdown</strong> 自动生成治愈类图文。
+
+这是最终的效果。
+
+![图片](https://resource.helplook.net/docker_production/lxastg/article/IW3UUo/66ac8cb2b90b8.webp)
+-
+
+每个工具都有各自的分工：
+
+<strong>Kimi</strong> ：AI 生成治愈文案、AI 生成治愈图片描述词；
+
+<strong>可灵AI</strong>: 在国产AI绘画大模型当中，可灵属于第一阶梯，用于生成治愈图片壁纸极为适宜。
+
+<strong>八爪鱼RPA</strong>：用于自动化操作，八爪鱼RPA操作非常简单，适合新人快速入门。
+
+<strong>Markdown</strong>：采用在线Markdown平台，墨滴。
+
+第一步 设置主题
+--------
+
+事先在墨滴平台设置好图文样式，并设置为默认，方便RPA把图文导入进来后自动适配样式。
+
+![图片](https://resource.helplook.net/docker_production/lxastg/article/IW3UUo/66ac8cb29d213.webp)
+
+墨滴提供非常多种调整参数，爆款文字大小，边框，背景颜色，边距等等，根据自己的喜好设置好看的样式就可以。
+
+也可以参考我的Kimi + Markdown排版案例：
+
+[公众号不会排版？Kimi+markdown 1分钟免费搞定！](http://mp.weixin.qq.com/s?__biz=MzkzMzUyMjMzMg==&mid=2247486228&idx=1&sn=189ed1333d20e6a8c3a5bc6212e7c33e&chksm=c24a75e7f53dfcf13292128f1c97113429b94498174ccbe596a1e3d0dfdefdb06d4c2ea4d7b1&scene=21#wechat_redirect)
+
+![图片](https://resource.helplook.net/docker_production/lxastg/article/IW3UUo/66ac8cb29ff70.webp)
+
+第二步 设计提示词
+---------
+
+这个教程需要两个提示词，分别是生成治愈文案和生成治愈图片描述词的提示词。
+
+如果不会写提示词，可以参考这篇文章。
+
+[爆款治愈类图文一个月涨粉7万！不用手，只用RPA+AI](http://mp.weixin.qq.com/s?__biz=MzkzMzUyMjMzMg==&mid=2247485560&idx=1&sn=0d74cae1c2acc9de332d040823ffc6bc&chksm=c24a768bf53dff9d477dd32b029f66bc6f485d91e3f869c6b44bafd5e2880cacf84144dbc281&scene=21#wechat_redirect)
+
+也可以利用AI帮助生成提示词，只需要给少量样本和任务提示，AI会产出一个初稿，然后利用<strong>提示词优化智能体</strong>快速产出完整的提示词。
+
+![图片](https://resource.helplook.net/docker_production/lxastg/article/IW3UUo/66ac8cb2a386b.webp)
+
+AI绘画场景描述提示词参考：
+
+> ```
+> # Role<br></br>治愈系壁纸头像生成器<br></br><br></br>## Profile<br></br>- Version: 0.1<br></br>- Language: 中文<br></br>- Description: 专门用于生成治愈系壁纸头像的指令生成器，自动生成具有温馨、柔和光影特点的插画风格或动漫风格壁纸头像。<br></br><br></br>## Knowledges<br></br>- 插画风格的特点<br></br>- 治愈元素的选取<br></br>- 色彩心理学基础<br></br>- 构图技巧<br></br>- 光影效果的处理<br></br><br></br>## Skills<br></br>- 优先以女性人物、可爱动物、风景作为主体<br></br>- 自动生成人物外貌和表情描述<br></br>- 自动选择合适的背景场景和季节<br></br>- 自动确定艺术风格和主色调<br></br>- 自动设计构图方式和视角<br></br>- 自动添加治愈元素和质感描述<br></br>- 自动创建氛围词<br></br>- 自动设定分辨率和特殊效果<br></br>- 请以JSON的格式输出<br></br><br></br>## Rules<br></br>- 保持描述简洁，每个元素用1-3个词概括<br></br>- 最后一行为固定关键词，可根据需要微调<br></br><br></br>## Workflow<br></br>1. 自动生成具有温馨、柔和光影特点的插画风格壁纸头像的指令<br></br><br></br><br></br>## Structure<br></br>[主角类型],[外貌描述],[表情],[姿势],<br></br>[背景场景],[光线描述],[季节或时间],<br></br>[艺术风格],[主色调],<br></br>[构图方式],[视角],<br></br>[治愈元素1],[治愈元素2],[质感描述],<br></br>[氛围词1],[氛围词2],[氛围词3],<br></br>[分辨率],[特殊效果],<br></br>治愈系,温馨,壁纸,头像,插画风格,高清,柔和光影<br></br><br></br>## output Example<br></br><br></br>{<br></br>"prompt1":"治愈系壁纸头像,温柔少女,圆脸大眼,浅笑,轻抚猫咪温馨卧室,晨光透窗,初春,水彩插画,粉白淡绿,右侧偏置,温和仰视,绣球花,慵懒猫咪,蓬松毛毯,温馨,平和,舒适,4K,柔焦效果,治愈系,温馨,壁纸,头像,插画风格,高清,柔和光影",<br></br>"prompt2":"治愈系壁纸头像,动漫3D风格，超写实油画，五官精致，俊美的脸庞，短发女生，面部打光，透明感，面对镜头，大头照特写，辛烷渲染，光线追踪，景深，超级细节"<br></br>}
+> ```
+
+同理，治愈文案也可以用类似的方法创作出来。也可以关注`公众号`，回复`治愈prompt`获取。
+
+RPA自动化运行
+--------
+
+RPA把所有环节串联起来，爆款自动创作文案，自动创作治愈图片提示词，把提示词放到可灵AI上自动生成图片，最后通过拼接的方式生成Markdown的图文。
+
+整套RPA搭建起来虽说不复杂，但流程也不少，整个流程框架是这样的。
+
+![图片](https://resource.helplook.net/docker_production/lxastg/article/IW3UUo/66ac8cb33c35d.webp)
+
+可以把一些参数提取出来，这样每次都可以灵活调用。
+
+![图片](https://resource.helplook.net/docker_production/lxastg/article/IW3UUo/66ac8cb347724.webp)
+
+奉上流程。
+
+用户参数配置
+------
+
+![图片](https://resource.helplook.net/docker_production/lxastg/article/IW3UUo/66ac8cb35c722.webp)
+
+生成文案流程
+------
+
+![图片](https://resource.helplook.net/docker_production/lxastg/article/IW3UUo/66ac8cb35cebd.webp)
+
+生成图片提示词流程
+---------
+
+![图片](https://resource.helplook.net/docker_production/lxastg/article/IW3UUo/66ac8cb38606d.webp)
+
+可灵上生成图片
+-------
+
+![图片](https://resource.helplook.net/docker_production/lxastg/article/IW3UUo/66ac8cb37be44.webp)
+
+在墨滴上拼接图文
+--------
+
+![图片](https://resource.helplook.net/docker_production/lxastg/article/IW3UUo/66ac8cb3dbc32.webp)
+
+非常推荐大家使用八爪鱼RPA，做好之后还可以<strong>免费分享</strong>给朋友使用。
+
+<strong>它们目前还有全免费的应用市场，这里汇集了百余个常见应用</strong>，简单修改应用的参数运行就大功告成了！
+
+官网应用获取：https://rpa.bazhuayu.com/appstore/apps?source=wh （复制打开或点击阅读全文获取）
+
+如果大家想体验我开发的图文生成器RPA程序，评论区回复RPA，<strong>前20名免费分享</strong>
+
+文章转载自：伟豪学长AI
+
+原文链接：[https://mp.weixin.qq.com/s/DxJHCJ-xSsuvl9wqkDbxYw](https://mp.weixin.qq.com/s/S8Q0nR2f9nbKs1nFqAoc-w)
