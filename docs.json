@@ -2773,16 +2773,9 @@
                 ]
               },
               {
-                "group": "热门博客",
-                "pages": [
-                  "resources/blog/popular/XNPGgmH9",
-                  "resources/blog/popular/k0KzaTR2",
-                  "resources/blog/popular/FeZYcD2W"
-                ]
-              },
-              {
                 "group": "公司动态",
                 "pages": [
+                  "resources/blog/company-news/index",
                   "resources/blog/company-news/HvTdgJrW",
                   "resources/blog/company-news/toU96w9r",
                   "resources/blog/company-news/fTJgF2KR",
@@ -2794,6 +2787,7 @@
               {
                 "group": "产品资讯",
                 "pages": [
+                  "resources/blog/product-news/index",
                   "resources/blog/product-news/lr7opz25",
                   "resources/blog/product-news/inSaypd4",
                   "resources/blog/product-news/wcBPP7jq",
@@ -2855,6 +2849,7 @@
               {
                 "group": "电商RPA",
                 "pages": [
+                  "resources/blog/ecommerce/index",
                   "resources/blog/ecommerce/e7vhAfO4",
                   "resources/blog/ecommerce/mL3jcZMh",
                   "resources/blog/ecommerce/RRAHjlio",
@@ -3020,6 +3015,7 @@
               {
                 "group": "跨境RPA",
                 "pages": [
+                  "resources/blog/cross-border/index",
                   "resources/blog/cross-border/usoEA9i8",
                   "resources/blog/cross-border/uXNbdEXu",
                   "resources/blog/cross-border/Y4bXKyWm",
@@ -3044,6 +3040,7 @@
               {
                 "group": "财务RPA",
                 "pages": [
+                  "resources/blog/finance/index",
                   "resources/blog/finance/Ou6Nbrlx",
                   "resources/blog/finance/5b3MLHTn",
                   "resources/blog/finance/MFfO6jqg",
@@ -3055,6 +3052,7 @@
               {
                 "group": "运营RPA",
                 "pages": [
+                  "resources/blog/operations/index",
                   "resources/blog/operations/SEJmEQpu",
                   "resources/blog/operations/BMmsb4nt",
                   "resources/blog/operations/wdmEcQGK",
@@ -3113,6 +3111,7 @@
               {
                 "group": "人事财务RPA",
                 "pages": [
+                  "resources/blog/hr-finance/index",
                   "resources/blog/hr-finance/eqBc2XTR",
                   "resources/blog/hr-finance/jf6l3nOK",
                   "resources/blog/hr-finance/5eDUdJ",
@@ -3177,6 +3176,7 @@
               {
                 "group": "政务RPA",
                 "pages": [
+                  "resources/blog/government/index",
                   "resources/blog/government/JOld4SiB",
                   "resources/blog/government/djuk9qhe",
                   "resources/blog/government/n7KJDr",
@@ -3199,6 +3199,7 @@
               {
                 "group": "医疗RPA",
                 "pages": [
+                  "resources/blog/healthcare/index",
                   "resources/blog/healthcare/hpkYat",
                   "resources/blog/healthcare/bYHEyl",
                   "resources/blog/healthcare/BiluWW",
@@ -3208,6 +3209,7 @@
               {
                 "group": "其他行业",
                 "pages": [
+                  "resources/blog/other-industries/index",
                   "resources/blog/other-industries/HFFmZ3",
                   "resources/blog/other-industries/xCykD9",
                   "resources/blog/other-industries/u48LEP",
@@ -3357,6 +3359,7 @@
               {
                 "group": "RPA行业前瞻",
                 "pages": [
+                  "resources/blog/industry-insights/index",
                   "resources/blog/industry-insights/dz6lO5JM",
                   "resources/blog/industry-insights/kVtvhn",
                   "resources/blog/industry-insights/l3eByr",
@@ -3411,6 +3414,7 @@
               {
                 "group": "开发者们",
                 "pages": [
+                  "resources/blog/developers/index",
                   "resources/blog/developers/wyxFjipK",
                   "resources/blog/developers/zb0JrL10",
                   "resources/blog/developers/F1sUspmc",
@@ -3420,6 +3424,7 @@
               {
                 "group": "其他类型",
                 "pages": [
+                  "resources/blog/other/index",
                   "resources/blog/other/uqKNzS91",
                   "resources/blog/other/Vf0nfhMH",
                   "resources/blog/other/gZaOyXNN",
