@@ -6,8 +6,6 @@ title: "AI 招投标自动化工作流：从公告采集到项目通知全流程
 
 Agent 接到指令后，调用我们已经封装好的 AI 招投标 Skill。Skill 依次完成招投标公告采集、字段清洗、企业画像匹配和项目智能推荐，再通知相关人员。项目评级一目了然，团队专注后续商机跟进。
 
-
-
 ![图片](https://resource.helplook.net/docker_production/lxastg/article/bkcnbDyo/6aaa16d912bc8.png)
 
 <strong>AI 招投标 Skill 可靠运行的关键之一在于：八爪鱼采集器作为数据底座，持续提供最全、最新的招投标公告数据，通过 MCP 协议 让 Agent 一键调用。</strong>
@@ -26,19 +24,13 @@ Agent 接到指令后，调用我们已经封装好的 AI 招投标 Skill。Skil
 
 ![](https://resource.helplook.net/docker_production/lxastg/article/bkcnbDyo/6aaa17f39572b.png)
 
-
-
 ### AI 招投标 Skill
 
 ### 四步串联整条招标信息处理流程
 
 收到任务后，Agent 直接调用 AI 招投标 Skill。Skill 按顺序完成采集、清洗、企业画像匹配、项目总结和结果通知。Agent 无需临时组织提示词和处理步骤。
 
-
-
 ![](https://resource.helplook.net/docker_production/lxastg/article/bkcnbDyo/6aaa182c5aeef.png)
-
-####
 
 #### Step 1：通过 MCP 调度八爪鱼，采集招投标公告
 
@@ -66,11 +58,7 @@ AI 招投标 Skill 通过 MCP 调起八爪鱼招投标采集任务。八爪鱼�
 
 [点击完查看完整报告](https://skieer.feishu.cn/wiki/UHKKwiqV6i2VQTkWh9fcTijHnPd)
 
-
-
 ![](https://resource.helplook.net/docker_production/lxastg/article/bkcnbDyo/6aaa1875b624b.png)
-
-
 
 #### Step 4：通知相关人员，专注商机跟进
 
