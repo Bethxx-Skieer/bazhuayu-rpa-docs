@@ -12,9 +12,8 @@ title: "做 GEO Agent，怎么批量拿到豆包、Claude 等 AI 的真实回答
 
 下面结合我们的实践，讲讲两条路怎么用，以及怎么接进自己的 GEO Agent。
 
-### 通过模型 API 获取
+## 通过模型 API 获取：适合批量提问、多渠道比较和反复测试
 
-### 适合批量提问、多渠道比较和反复测试
 
 可以通过 API 接口向模型提交问题、收回回答。如果模型支持联网，调用时把联网打开，接口会一并返回来源信息。
 
@@ -24,7 +23,7 @@ title: "做 GEO Agent，怎么批量拿到豆包、Claude 等 AI 的真实回答
 
 ![文章配图](https://resource.helplook.net/docker_production/lxastg/article/gZaOyXNN/6aed7dad230cc.png)
 
-#### 多个 GEO App：豆包、Claude 等都覆盖
+### 多个 GEO App：豆包、Claude 等都覆盖
 
 如果自己对接不同模型 API，得一家家处理鉴权和输入输出格式，每加一个渠道都要重新接入、调试，很耗时间。
 
@@ -32,7 +31,7 @@ Data Hub 上已经有豆包、ChatGPT、Claude、Gemini、Google AI 等 GEO 相�
 
 ![文章配图](https://resource.helplook.net/docker_production/lxastg/article/gZaOyXNN/6aed7daf1275f.png)
 
-#### 结构化字段返回，支持品牌表现、推荐理由和来源分析
+### 结构化字段返回，支持品牌表现、推荐理由和来源分析
 
 Data App 返回问题原文、回答全文、来源标题、链接、域名和数量、采集时间、回答语言等结构化字段。
 
@@ -42,7 +41,7 @@ Data App 返回问题原文、回答全文、来源标题、链接、域名和�
 
 ![文章配图](https://resource.helplook.net/docker_production/lxastg/article/gZaOyXNN/6aed7db163128.png)
 
-#### 多个渠道同时取数，支持整套题库批量执行
+### 多个渠道同时取数，支持整套题库批量执行
 
 问题多、要研究的 AI 平台多时，Agent 可以批量提交任务，让不同 App 在后台同时取数，省去逐题提问和逐个平台等待。
 
@@ -52,9 +51,8 @@ Data App 返回问题原文、回答全文、来源标题、链接、域名和�
 
 这样一来，规模化研究就好展开了：覆盖更多业务场景、同题跨平台比较、持续复测。
 
-### 在 AI 网页版中实际提问
+## 在 AI 网页版中实际提问：观察得到的实际回答
 
-### 观察得到的实际回答
 
 想研究客户在 AI 网页版里会拿到什么回答，就照着客户的做法，打开网页、输入问题，再保存回复和来源链接。
 
@@ -62,7 +60,7 @@ Data App 返回问题原文、回答全文、来源标题、链接、域名和�
 
 通过八爪鱼 RPA，可以把这些操作批量跑起来。
 
-#### 在豆包网页版中实际提问
+### 在豆包网页版中实际提问
 
 八爪鱼 RPA 可以读取问题、输入提问、等待回答完成，再提取回复与来源链接，保存后继续下一道。
 
@@ -74,7 +72,7 @@ Data App 返回问题原文、回答全文、来源标题、链接、域名和�
 
 网页版回答需要考虑账号额度。按目前的使用经验，豆包单个账号每天可提交约 60 道问题。实际数量随账号和平台规则变化。题量较多时可以分天执行，或者准备多个账号。
 
-#### 其他平台用八爪鱼“AI 写流程”
+### 其他平台用八爪鱼“AI 写流程”
 
 其他平台可以按需要搭建流程，在八爪鱼 RPA 中，使用“AI 写流程”功能。描述任务，让 AI 生成和调试流程，由 RPA 稳定运行。
 
@@ -86,9 +84,8 @@ Data App 返回问题原文、回答全文、来源标题、链接、域名和�
 
 [![视频封面](https://resource.helplook.net/docker_production/lxastg/article/gZaOyXNN/6aed7dbf18afe.jpg)](https://mp.weixin.qq.com/s/01Le53rklVOru-_OArb_sQ)
 
-### 通过 MCP 接入 Agent
+## 通过 MCP 接入 Agent：把取数、分析和复测连起来
 
-### 把取数、分析和复测连起来
 
 Data Hub 和 八爪鱼 RPA 都可以通过 MCP 接进自己的 GEO Agent。Agent 自己调用取数应用、获取结果并继续分析，不用每次手动下载和上传数据。
 

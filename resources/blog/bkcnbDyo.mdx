@@ -10,9 +10,8 @@ Agent 接到指令后，调用我们已经封装好的 AI 招投标 Skill。Skil
 
 <strong>AI 招投标 Skill 可靠运行的关键之一在于：八爪鱼采集器作为数据底座，持续提供最全、最新的招投标公告数据，通过 MCP 协议 让 Agent 一键调用。</strong>
 
-### 招投标公告采集
+## 招投标公告采集：交给八爪鱼采集器
 
-### 交给八爪鱼采集器
 
 招投标团队面对的是持续更新的公告，一次搜索远远不够。
 
@@ -24,15 +23,14 @@ Agent 接到指令后，调用我们已经封装好的 AI 招投标 Skill。Skil
 
 ![](https://resource.helplook.net/docker_production/lxastg/article/bkcnbDyo/6aaa17f39572b.png)
 
-### AI 招投标 Skill
+## AI 招投标 Skill：四步串联整条招标信息处理流程
 
-### 四步串联整条招标信息处理流程
 
 收到任务后，Agent 直接调用 AI 招投标 Skill。Skill 按顺序完成采集、清洗、企业画像匹配、项目总结和结果通知。Agent 无需临时组织提示词和处理步骤。
 
 ![](https://resource.helplook.net/docker_production/lxastg/article/bkcnbDyo/6aaa182c5aeef.png)
 
-#### Step 1：通过 MCP 调度八爪鱼，采集招投标公告
+### Step 1：通过 MCP 调度八爪鱼，采集招投标公告
 
 AI 招投标 Skill 通过 MCP 调起八爪鱼招投标采集任务。八爪鱼支持按业务需要配置 100＋目标网站，覆盖政府采购网站及行业垂直平台，并按设定频率自动检查、采集新公告。
 
@@ -40,7 +38,7 @@ AI 招投标 Skill 通过 MCP 调起八爪鱼招投标采集任务。八爪鱼�
 
 ![](https://resource.helplook.net/docker_production/lxastg/article/bkcnbDyo/6aaa183b2f333.png)
 
-#### Step 2：智能清洗公告，杂乱公告变标准数据
+### Step 2：智能清洗公告，杂乱公告变标准数据
 
 不同网站的公告结构各不相同，项目预算、截止时间和资质要求也散落在正文各处。
 
@@ -48,7 +46,7 @@ AI 招投标 Skill 通过 MCP 调起八爪鱼招投标采集任务。八爪鱼�
 
 ![](https://resource.helplook.net/docker_production/lxastg/article/bkcnbDyo/6aaa184776b8f.png)
 
-#### Step 3：匹配企业画像，把公告变成可行动的项目清单
+### Step 3：匹配企业画像，把公告变成可行动的项目清单
 
 字段清洗完成后，Skill 读取企业预先设置好的画像（行业、资质、业务范围和地域偏好等），判断项目类型与企业画像是否匹配，输出项目总结报告。
 
@@ -60,15 +58,14 @@ AI 招投标 Skill 通过 MCP 调起八爪鱼招投标采集任务。八爪鱼�
 
 ![](https://resource.helplook.net/docker_production/lxastg/article/bkcnbDyo/6aaa1875b624b.png)
 
-#### Step 4：通知相关人员，专注商机跟进
+### Step 4：通知相关人员，专注商机跟进
 
 Agent 拿到清洗后的返回结果，并按设定方式通知相关人员，让值得关注的项目及时进入后续跟进。
 
 投标团队直接拿到按固定字段整理、并与企业画像做过匹配的项目清单。大幅减少搜索、复制和录入等重复性工作，把时间留给项目判断和投标策略。目标网站越多、公告更新越频繁，这种分工的作用越明显。
 
-### 预约演示
+## 预约演示：把 AI 招投标真正跑起来
 
-### 把 AI 招投标真正跑起来
 
 我们已经把公告采集、29 个字段清洗、企业画像匹配和项目总结封装成一套可复用的 AI 招投标 Skill，供 Agent 稳定调用。
 

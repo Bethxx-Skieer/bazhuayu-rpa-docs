@@ -39,8 +39,7 @@ title: "我用八爪鱼RPA+COZE实现了头条爆文自动发布神器，玩头�
 
 ![图片](https://resource.helplook.net/docker_production/lxastg/article/JWav76/66c54ef65c215.webp)
 
-第一步：易撰下载爆款文章信息
-==============
+## 第一步：易撰下载爆款文章信息
 
 易撰是一个很好用的爆款选题工具，尤其是对于头条号来讲，可以直接在易撰上获取到近期的爆款文章列表，相比于使用 RPA 去头条网站上采集内容要高效得多。
 
@@ -60,8 +59,7 @@ title: "我用八爪鱼RPA+COZE实现了头条爆文自动发布神器，玩头�
 
 ![图片](https://resource.helplook.net/docker_production/lxastg/article/JWav76/66c54ef737aa1.webp)
 
-数据可以供给RPA自动化调用。第二步：搭建 COZE 智能体
-===============
+## 数据可以供给RPA自动化调用。第二步：搭建 COZE 智能体
 
 > 官网链接：https://www.coze.cn/home
 
@@ -89,11 +87,9 @@ title: "我用八爪鱼RPA+COZE实现了头条爆文自动发布神器，玩头�
 
 ![图片](https://resource.helplook.net/docker_production/lxastg/article/JWav76/66c54ef76b7f2.webp)
 
-发布Bot第三步：八爪鱼RPA搭建自动改写头条发布工作流
-=======================
+## 发布Bot第三步：八爪鱼RPA搭建自动改写头条发布工作流
 
-3.1 八爪鱼RPA 调用 COZE 智能体
-----------------------
+### 3.1 八爪鱼RPA 调用 COZE 智能体
 
 使用八爪鱼RPA调用COZE智能体，输出文章，将文章内容保存在{内容}变量中。
 
@@ -184,15 +180,13 @@ def main(msg):
 
 ![图片](https://resource.helplook.net/docker_production/lxastg/article/JWav76/66c54ef8a7698.webp)
 
-第四步：八爪鱼文章发布至头条
-==============
+## 第四步：八爪鱼文章发布至头条
 
 最后一步比较简单，直接将内容从墨滴平台粘贴到头条编辑框，然后发布，源码如下：
 
 ![图片](https://resource.helplook.net/docker_production/lxastg/article/JWav76/66c54ef8cb742.webp)
 
-最后
-==
+## 最后
 
 本文用到的是八爪鱼RPA，非常推荐大家使用，做好之后还可以免费分享给朋友用。
 
