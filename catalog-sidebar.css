@@ -1,0 +1,29 @@
+/* Keep Mintlify's outer group, button, divider and scroll container. */
+li.rpa-mounted:has(> .rpa-tree) > a { display:none !important; }
+.rpa-tree, .rpa-tree ul { all:revert; display:block; list-style:none; margin:0; padding:0; }
+.rpa-tree .rpa-children[hidden] { display:none; }
+.rpa-tree li { list-style:none; margin:1px 0; padding:0; }
+.rpa-tree .rpa-row {
+  display:flex; align-items:flex-start; box-sizing:border-box; width:100%; gap:10px;
+  border:0; border-radius:12px; padding:6px 12px 6px 28px; background:transparent;
+  font:inherit; color:#374151; text-align:left; cursor:pointer; overflow-wrap:anywhere;
+  text-decoration:none; outline-offset:-2px;
+}
+.rpa-tree .rpa-row:hover { background:rgb(75 85 99 / .06); color:#111827; }
+.rpa-tree .rpa-trigger::after {
+  content:''; width:6px; height:6px; border:solid #9ca3af; border-width:1px 1px 0 0;
+  transform:rotate(45deg); flex:none; margin-top:calc(.5lh - 3px);
+}
+.rpa-tree .rpa-trigger[aria-expanded=true]::after { transform:rotate(135deg); margin-top:calc(.5lh - 5px); }
+.rpa-tree .rpa-link { padding-left:40px; }
+.rpa-tree .rpa-link[aria-current=page] {
+  background:rgb(22 119 255 / .1); color:#1677ff; text-shadow:-.2px 0 currentColor,.2px 0 currentColor;
+}
+.dark .rpa-tree .rpa-row { color:#afb8c6; }
+.dark .rpa-tree .rpa-row:hover { background:#e5e7eb0e; color:#e5e7eb; }
+.dark .rpa-tree .rpa-link[aria-current=page] { color:#65a9ff; background:#409eff1c; }
+.rpa-tree .rpa-hint, .rpa-tree .rpa-retry { padding:6px 12px 6px 28px; font-size:13px; color:#64748b; }
+.rpa-tree .rpa-retry { cursor:pointer; text-align:left; }
+#content .rpa-catalog-reader iframe:not([data-measured]) { height:760px !important; }
+/* Mintlify pagination follows the static page order, outside the live catalog. */
+#content-area:has(.rpa-catalog-reader) > #pagination { display:none; }

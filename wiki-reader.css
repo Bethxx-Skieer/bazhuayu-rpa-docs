@@ -1,0 +1,14 @@
+/* Scope layout changes to Wiki reader pages. Keep the title in the accessibility tree. */
+#content-area:has(.rpa-reader) > #header {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+#content:has(.rpa-reader) { margin-top: 0; }
+.rpa-reader iframe {
+  display: block;
+  width: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  aspect-ratio: auto !important;
+}
